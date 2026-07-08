@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Web Task Manager | Plan, Track & Achieve</title>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <span>SmartTask</span>
+            </a>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-item active">Home</a></li>
+                <li><a href="#tasks" class="nav-item">Tasks</a></li>
+                <li><a href="#gallery" class="nav-item">Gallery</a></li>
+                <li><a href="#contact" class="nav-item">Contact</a></li>
+            </ul>
+
+            <button class="hamburger-menu" id="hamburger-menu" aria-label="Toggle Navigation Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="badge">Optimize Your Workflow</span>
+                <h1>Master Your Day with <span class="text-highlight">SmartTask</span></h1>
+                <p class="hero-description">
+                    Take control of your productivity. A seamless, responsive workspace designed to organize your daily tasks, capture creative concepts, and monitor progress. Clean visual dashboards and interactive task filters help you stay ahead.
+                </p>
+                <div class="hero-actions">
+                    <a href="#tasks" class="btn btn-primary">
+                        <span>Get Started</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#gallery" class="btn btn-secondary">Explore Inspiration</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <!-- Premium Dynamic Graphic (Styled in CSS with glowing animations and card mockups) -->
+                <div class="glow-bg"></div>
+                <div class="dashboard-mockup">
+                    <div class="mockup-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="mockup-sidebar">
+                            <div class="mockup-item active"></div>
+                            <div class="mockup-item"></div>
+                            <div class="mockup-item"></div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-title">Today's Focus</div>
+                            <div class="mockup-task checked">
+                                <div class="checkbox"><i class="fa-solid fa-check"></i></div>
+                                <div class="task-line">Design landing page hero</div>
+                            </div>
+                            <div class="mockup-task">
+                                <div class="checkbox"></div>
+                                <div class="task-line">Write interactive script.js</div>
+                            </div>
+                            <div class="mockup-task">
+                                <div class="checkbox"></div>
+                                <div class="task-line">Verify responsive breakpoints</div>
+                            </div>
+                            <div class="mockup-stats">
+                                <div class="stat-circle"></div>
+                                <div class="stat-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <a href="#tasks">
+                <i class="fa-solid fa-chevron-down animate-bounce"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Task Manager Section -->
+    <section class="tasks-section" id="tasks">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Stay Organized</span>
+                <h2 class="section-title">Smart Task Manager</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Dashboard Stats & Progress -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon bg-teal-soft">
+                        <i class="fa-solid fa-clipboard-list text-teal"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="stat-total">0</h3>
+                        <p>Total Tasks</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green-soft">
+                        <i class="fa-solid fa-circle-check text-green"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="stat-completed">0</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-orange-soft">
+                        <i class="fa-solid fa-spinner text-orange"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="stat-pending">0</h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+                <div class="stat-card progress-card">
+                    <div class="progress-details">
+                        <div class="progress-label">
+                            <span>Completion Rate</span>
+                            <span id="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill" id="progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Input Panel -->
+            <div class="task-input-panel">
+                <form id="task-form" class="task-form">
+                    <div class="input-grid">
+                        <!-- Task Name -->
+                        <div class="input-group full-width-sm">
+                            <label for="task-name">Task Name</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-pen-to-square input-icon"></i>
+                                <input type="text" id="task-name" placeholder="What needs to be done?" required autocomplete="off">
+                            </div>
+                        </div>
+                        
+                        <!-- Category -->
+                        <div class="input-group">
+                            <label for="task-category">Category</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-tags input-icon"></i>
+                                <select id="task-category">
+                                    <option value="Work">Work</option>
+                                    <option value="Personal">Personal</option>
+                                    <option value="Shopping">Shopping</option>
+                                    <option value="Creative">Creative</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Priority -->
+                        <div class="input-group">
+                            <label for="task-priority">Priority</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-triangle-exclamation input-icon"></i>
+                                <select id="task-priority">
+                                    <option value="Low">Low Priority</option>
+                                    <option value="Medium" selected>Medium Priority</option>
+                                    <option value="High">High Priority</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Due Date -->
+                        <div class="input-group">
+                            <label for="task-date">Due Date</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-calendar input-icon"></i>
+                                <input type="date" id="task-date" required>
+                            </div>
+                        </div>
+
+                        <!-- Add Button -->
+                        <div class="input-group add-btn-container">
+                            <button type="submit" class="btn btn-primary add-task-btn" id="add-task-btn">
+                                <i class="fa-solid fa-plus"></i> Add Task
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Task Filter Controls -->
+            <div class="task-filters-container">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="All">All Tasks</button>
+                    <button class="filter-tab" data-filter="Work">Work</button>
+                    <button class="filter-tab" data-filter="Personal">Personal</button>
+                    <button class="filter-tab" data-filter="Shopping">Shopping</button>
+                    <button class="filter-tab" data-filter="Creative">Creative</button>
+                </div>
+            </div>
+
+            <!-- Tasks Container (Cards Grid) -->
+            <div class="tasks-container" id="tasks-container">
+                <!-- Will be dynamically populated by JavaScript -->
+                <div class="no-tasks-state" id="no-tasks-state">
+                    <div class="no-tasks-illustration">
+                        <i class="fa-regular fa-folder-open"></i>
+                    </div>
+                    <h4>No Tasks Found</h4>
+                    <p>Get started by creating your first task above!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Image Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Visual Inspiration</span>
+                <h2 class="section-title">Productivity Galleries</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Gallery Filters -->
+            <div class="gallery-filters-container">
+                <div class="filter-tabs">
+                    <button class="gallery-filter-tab active" data-gallery-filter="all">All Photos</button>
+                    <button class="gallery-filter-tab" data-gallery-filter="workspaces">Workspaces</button>
+                    <button class="gallery-filter-tab" data-gallery-filter="organization">Organization</button>
+                    <button class="gallery-filter-tab" data-gallery-filter="tools">Digital Tools</button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Gallery Card 1 -->
+                <div class="gallery-card" data-category="workspaces">
+                    <div class="gallery-img-wrapper">
+                        <img src="images/workspace.png" alt="Clean modern minimalist home office workspace setup with monitors and plant">
+                        <div class="gallery-overlay">
+                            <div class="overlay-icons">
+                                <span class="overlay-icon-btn lightbox-trigger"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                            </div>
+                            <div class="overlay-text">
+                                <span class="gallery-card-category">Workspaces</span>
+                                <h4 class="gallery-card-title">Minimal Desk Setup</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Card 2 -->
+                <div class="gallery-card" data-category="organization">
+                    <div class="gallery-img-wrapper">
+                        <img src="images/planning.png" alt="A neat bullet journal on a table showing logs, list items and tasks next to a coffee cup">
+                        <div class="gallery-overlay">
+                            <div class="overlay-icons">
+                                <span class="overlay-icon-btn lightbox-trigger"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                            </div>
+                            <div class="overlay-text">
+                                <span class="gallery-card-category">Organization</span>
+                                <h4 class="gallery-card-title">Bullet Journal Log</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Card 3 -->
+                <div class="gallery-card" data-category="workspaces">
+                    <div class="gallery-img-wrapper">
+                        <img src="images/collaboration.png" alt="Team meeting whiteboard covered in visual workflows, strategies and post-it notes">
+                        <div class="gallery-overlay">
+                            <div class="overlay-icons">
+                                <span class="overlay-icon-btn lightbox-trigger"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                            </div>
+                            <div class="overlay-text">
+                                <span class="gallery-card-category">Workspaces</span>
+                                <h4 class="gallery-card-title">Design Collaboration</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Card 4 -->
+                <div class="gallery-card" data-category="tools">
+                    <div class="gallery-img-wrapper">
+                        <img src="images/tools.png" alt="Digital tablet running tracking tools and lists on a neat office desk">
+                        <div class="gallery-overlay">
+                            <div class="overlay-icons">
+                                <span class="overlay-icon-btn lightbox-trigger"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                            </div>
+                            <div class="overlay-text">
+                                <span class="gallery-card-category">Digital Tools</span>
+                                <h4 class="gallery-card-title">Analytics Tracker</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal for Gallery -->
+    <div class="lightbox-modal" id="lightbox-modal" aria-hidden="true" role="dialog">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox modal">&times;</button>
+        <div class="lightbox-content">
+            <img id="lightbox-image" src="" alt="">
+            <div class="lightbox-caption">
+                <span class="lightbox-category" id="lightbox-category">Category</span>
+                <h4 class="lightbox-title" id="lightbox-title">Image Title</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Form Section -->
+    <section class="contact-section" id="contact">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Get In Touch</span>
+                <h2 class="section-title">Contact Support</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Contact Info Column -->
+                <div class="contact-info">
+                    <div class="contact-info-card">
+                        <h3>Connect With Us</h3>
+                        <p>Have questions, ideas, or feedback regarding the SmartTask dashboard? Reach out, and our team will get back to you within 24 hours.</p>
+                        
+                        <div class="info-list">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="info-details">
+                                    <span>Send an Email</span>
+                                    <p>support@smarttask.com</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div class="info-details">
+                                    <span>Headquarters</span>
+                                    <p>100 Innovation Way, Tech District, SF</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div class="info-details">
+                                    <span>Call Support</span>
+                                    <p>+1 (555) 019-2834</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Column -->
+                <div class="contact-form-container">
+                    <form id="contact-form" novalidate>
+                        <!-- Full Name -->
+                        <div class="form-group">
+                            <label for="contact-name">Full Name</label>
+                            <div class="form-input-wrapper">
+                                <i class="fa-solid fa-user form-icon"></i>
+                                <input type="text" id="contact-name" placeholder="John Doe" required autocomplete="name">
+                            </div>
+                            <span class="error-msg" id="name-error">Please enter your name (at least 3 characters)</span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="contact-email">Email Address</label>
+                            <div class="form-input-wrapper">
+                                <i class="fa-solid fa-envelope form-icon"></i>
+                                <input type="email" id="contact-email" placeholder="john@example.com" required autocomplete="email">
+                            </div>
+                            <span class="error-msg" id="email-error">Please enter a valid email address</span>
+                        </div>
+
+                        <!-- Subject -->
+                        <div class="form-group">
+                            <label for="contact-subject">Subject</label>
+                            <div class="form-input-wrapper">
+                                <i class="fa-solid fa-circle-info form-icon"></i>
+                                <input type="text" id="contact-subject" placeholder="What is this about?" required>
+                            </div>
+                            <span class="error-msg" id="subject-error">Please enter a subject (at least 4 characters)</span>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <div class="form-input-wrapper alignment-top">
+                                <i class="fa-solid fa-comment form-icon text-align-top"></i>
+                                <textarea id="contact-message" rows="5" placeholder="How can we help you?" required></textarea>
+                            </div>
+                            <span class="error-msg" id="message-error">Please enter a message (at least 15 characters)</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary submit-btn" id="contact-submit">
+                            <span>Send Message</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <div class="logo-icon"><i class="fa-solid fa-list-check"></i></div>
+                    <span>SmartTask</span>
+                </a>
+                <p>Empowering individuals and teams to structure workflow, optimize daily schedules, and reach potential visual designs.</p>
+            </div>
+            
+            <div class="footer-nav">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#tasks">Tasks</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="Github"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SmartTask. All rights reserved. Created for Intermediate Web Development Showcase.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
